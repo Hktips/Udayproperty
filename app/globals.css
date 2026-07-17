@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f3f5fa;
+  color: #0f1e3d;
+}
+
+@layer components {
+  .eyebrow {
+    @apply flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] text-gold;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-[22px] bg-gold;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2.5 rounded-md px-6 py-3.5 text-[14.5px] font-bold transition-all duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-gold text-navy hover:-translate-y-px hover:bg-gold-soft;
+  }
+  .btn-ghost {
+    @apply btn border-2 border-line text-ink hover:border-navy;
+  }
+  .btn-ghost-light {
+    @apply btn border-2 border-white/40 text-white hover:border-white;
+  }
+
+  .section-head {
+    @apply mb-[52px] flex flex-wrap items-end justify-between gap-6;
+  }
+  .section-head h2 {
+    @apply mt-3.5 max-w-[520px] font-display text-[clamp(26px,3.2vw,38px)] font-bold text-navy;
+  }
+  .section-head p {
+    @apply max-w-[360px] text-[15.5px] text-ink-soft;
+  }
+
+  .input {
+    @apply rounded-md border border-line bg-paper px-3.5 py-3 text-[14.5px] text-ink outline-none transition-colors;
+  }
+  .input:focus {
+    @apply border-gold;
+  }
+}
+
+/* Reveal-on-scroll: toggled by IntersectionObserver in the Reveal component */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+[data-reveal].in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal],
+  .animate-rise,
+  .animate-fadein {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
